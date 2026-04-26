@@ -1,0 +1,11 @@
+id,age,gender,income,score,selected
+1,25,female,50000,85,1
+2,45,male,80000,90,1
+3,30,female,60000,88,0
+4,35,male,70000,82,1
+5,28,non-binary,55000,86,1
+6,40,female,75000,91,0
+7,50,male,95000,89,1
+8,32,female,65000,84,0
+9,29,male,58000,80,0
+10,38,female,82000,92,1

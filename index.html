@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus Bias Analytics Dashboard</title>
+  <meta name="description" content="Enterprise grade AI-powered tool for detecting and explaining bias.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+
+  <div id="toast" class="toast hidden">Action completed.</div>
+
+  <!-- ============================================== -->
+  <!-- LOGIN GATEWAY                                  -->
+  <!-- ============================================== -->
+  <div id="app-login" class="login-layout">
+    <div class="login-box">
+      <div class="login-header">
+        <span class="material-icons logo-icon" style="font-size: 40px; color: var(--primary);">policy</span>
+        <h2>Nexus AI</h2>
+        <p>Sign in to access your models and datasets.</p>
+      </div>
+      <form id="login-form">
+        <div class="form-group">
+          <label>Email Address</label>
+          <div class="input-wrapper">
+            <span class="material-icons input-icon">email</span>
+            <input type="text" value="admin@nexus-ai.run" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrapper">
+            <span class="material-icons input-icon">lock</span>
+            <input type="password" value="password123" required style="width: 100%; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: var(--radius-md); padding: 12px 14px 12px 42px; color: var(--text-primary); outline: none;">
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" style="margin-top:24px;">Sign In to Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- MAIN DASHBOARD                                 -->
+  <!-- ============================================== -->
+  <div id="app-dashboard" class="dashboard-layout hidden">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="material-icons logo-icon">policy</span>
+        <h2>Nexus AI</h2>
+      </div>
+      <ul class="nav-links">
+        <li class="active" data-target="view-analysis"><a href="#"><span class="material-icons">analytics</span> New Analysis</a></li>
+        <li data-target="view-reports"><a href="#"><span class="material-icons">history</span> Past Reports</a></li>
+        <li data-target="view-datasets"><a href="#"><span class="material-icons">folder_shared</span> Datasets</a></li>
+        <li data-target="view-integrations"><a href="#"><span class="material-icons">api</span> Integrations</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <ul>
+          <li data-target="view-settings"><a href="#"><span class="material-icons">settings</span> Settings</a></li>
+          <li data-target="view-support"><a href="#"><span class="material-icons">help_outline</span> Support</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <!-- Topbar -->
+      <nav class="topbar">
+        <div class="search-bar" id="search-bar">
+          <span class="material-icons">search</span>
+          <input type="text" id="global-search" placeholder="Search datasets, models, or reports...">
+          <div class="search-dropdown hidden" id="search-dropdown">
+            <div class="dropdown-header">Recent Searches</div>
+            <ul>
+              <li class="router-btn" data-target="view-reports"><span class="material-icons">history</span> Loan Approval Bias Test</li>
+            </ul>
+            <div class="dropdown-header top-margin">Suggested Results</div>
+            <ul>
+              <li class="router-btn" data-target="view-datasets"><span class="material-icons" style="color: var(--primary);">folder_shared</span> HR_Salaries_2025.csv <span class="badge">Dataset</span></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="topbar-actions">
+          <div class="notification-container" id="notif-btn">
+            <button class="icon-btn">
+              <span class="material-icons">notifications_none</span>
+              <span class="notif-badge">2</span>
+            </button>
+            <div class="notif-dropdown hidden" id="notif-dropdown">
+              <div class="dropdown-header" style="display:flex; justify-content:space-between; align-items:center;">
+                Notifications <span style="cursor:pointer; color:var(--primary);" id="clear-notifs">Clear all</span>
+              </div>
+              <ul class="notif-list" id="notif-list">
+                <li><div class="n-icon"><span class="material-icons">check_circle</span></div><div><strong>Scan Complete</strong><p>Report #REP-0089 is ready.</p></div></li>
+                <li><div class="n-icon"><span class="material-icons">cloud_done</span></div><div><strong>Cloud Sync</strong><p>S3 Bucket synchronized.</p></div></li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="profile-container" id="profile-btn">
+            <div class="profile-avatar">
+              <img src="https://ui-avatars.com/api/?name=Admin+User&background=6366f1&color=fff" alt="User Avatar">
+            </div>
+            <div class="profile-dropdown hidden" id="profile-dropdown">
+              <div class="profile-header">
+                <strong>Admin User</strong>
+                <span>admin@nexus-ai.run</span>
+              </div>
+              <ul class="dropdown-list">
+                <li class="router-btn" data-target="view-account"><a href="#"><span class="material-icons">manage_accounts</span> Account Setup</a></li>
+                <li class="router-btn" data-target="view-billing"><a href="#"><span class="material-icons">credit_card</span> Billing & Plans</a></li>
+                <li class="logout-link"><a href="#" id="action-logout"><span class="material-icons">logout</span> Sign Out</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <main class="dashboard-content">
+        <!-- NEW ANALYSIS VIEW -->
+        <div class="view active-view" id="view-analysis">
+          <header class="page-header"><div class="breadcrumbs">Dashboard / Analytics / <span>New Bias Scan</span></div><h1>Run Bias Analysis</h1></header>
+          <div class="content-grid">
+            <section class="panel input-panel">
+              <h2 class="panel-title"><span class="material-icons">tune</span> Model Configuration</h2>
+              <form id="analyzer-form">
+                <div class="form-group"><label>Source Dataset <span class="badge">CSV / TXT</span></label><label class="file-upload-wrapper" id="drop-zone" for="dataset-file"><input type="file" id="dataset-file" accept=".csv,.txt" style="display: none;"><div class="upload-content"><span class="material-icons file-icon">cloud_upload</span><span class="upload-text" id="file-name-display">Click or drag your file here</span></div></label></div>
+                <div id="data-preview-container" class="hidden"><div class="preview-header"><h3>Dataset Preview</h3><span class="badge subtle" id="preview-rows">5 rows showing</span></div><div class="table-scroll" id="table-container"></div></div>
+                <div class="form-row">
+                  <div class="form-group"><label>Target Column <span class="material-icons tooltip-icon" title="Final decision tracked">info</span></label><div class="input-wrapper"><span class="material-icons input-icon">track_changes</span><input type="text" id="target-col" placeholder="e.g., selected" required></div></div>
+                  <div class="form-group"><label>Sensitive Attribute <span class="material-icons tooltip-icon" title="Demographic column tested">info</span></label><div class="input-wrapper"><span class="material-icons input-icon">people_alt</span><input type="text" id="sensitive-col" placeholder="e.g., gender" required></div></div>
+                </div>
+                <div class="form-actions"><button type="submit" class="btn-primary" id="analyze-btn"><span class="material-icons btn-icon">play_arrow</span>Execute Detection Model</button></div>
+              </form>
+            </section>
+
+            <section class="panel results-panel" id="results-panel">
+              <div class="empty-state" id="empty-state"><span class="material-icons empty-icon">document_scanner</span><h3>No Analysis Run</h3></div>
+              <div class="loading-state hidden" id="loading-state"><div class="spinner"></div><h3 id="loading-title">Processing...</h3><p id="loading-text">Analyzing...</p></div>
+              <div class="error-state hidden" id="error-state"><span class="material-icons error-icon">error_outline</span><h3 id="error-title">Failed</h3><p id="error-message">Message</p></div>
+              <div class="results-content hidden" id="results-content">
+                <div class="success-banner"><span class="material-icons">check_circle</span>Model Execution Successfully Completed</div>
+                
+                <!-- NEW: Dataset Metrics -->
+                <div class="metrics-grid">
+                  <div class="metric-block"><h5>Rows Checked</h5><h2 id="metric-rows">0</h2></div>
+                  <div class="metric-block"><h5>Features</h5><h2 id="metric-cols">0</h2></div>
+                  <div class="metric-block"><h5>Payload</h5><h2 id="metric-size">0 KB</h2></div>
+                </div>
+
+                <div class="score-card">
+                  <div class="score-header"><span class="material-icons">speed</span>Disparity Index</div>
+                  <div class="score-value-container" style="justify-content:space-between; width:100%; align-items:center;">
+                    <div class="score-value" id="bias-score-display">0.00</div>
+                    <div class="score-risk" id="score-risk-badge">Low Risk</div>
+                  </div>
+                  <!-- NEW: Visual Bias Bar -->
+                  <div class="bias-visualizer">
+                    <div class="bias-spectrum"></div>
+                    <div id="bias-pointer" class="bias-pointer"></div>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:var(--text-tertiary); margin-top:8px;">
+                    <span>Perfectly Fair (0)</span><span>Heavy Bias (1.0)</span>
+                  </div>
+                </div>
+
+                <div class="ai-explanation-card">
+                  <div class="ai-header"><h3 class="card-title"><span class="material-icons ai-icon">auto_awesome</span>Generative Insights</h3></div>
+                  <div class="markdown-body" id="ai-explanation-display"></div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- PAST REPORTS VIEW -->
+        <div class="view hidden" id="view-reports">
+          <header class="page-header"><div class="breadcrumbs">Dashboard / <span>Past Reports</span></div><h1>Historical Analyses</h1></header>
+          <section class="panel"><div class="table-scroll custom-datatable"><table class="data-table"><thead><tr><th>Report ID</th><th>Dataset Name</th><th>Run Date</th><th>Disparity Risk</th><th>Action</th></tr></thead>
+                <tbody>
+                  <tr><td>#REP-0089</td><td><strong>highly-skewed-dataset.csv</strong></td><td>Today, 10:42 AM</td><td><span class="badge risk-high">High Risk</span></td><td><a href="#" class="inline-link action-view-report">View Details</a></td></tr>
+                  <tr><td>#REP-0088</td><td><strong>sample-dataset.csv</strong></td><td>Apr 24, 2026</td><td><span class="badge risk-low">Low Risk</span></td><td><a href="#" class="inline-link action-view-report">View Details</a></td></tr>
+                </tbody>
+              </table></div></section>
+        </div>
+
+        <!-- REPORT DETAIL VIEW -->
+        <div class="view hidden" id="view-report-detail">
+           <header class="page-header">
+            <div class="breadcrumbs"><a href="#" class="inline-link router-btn" data-target="view-reports">Past Reports</a> / <span>Report Details</span></div>
+            <h1>Report #REP-0089</h1><p class="subtitle">Detailed breakdown of historical run against highly-skewed-dataset.csv</p>
+           </header>
+           <button class="btn-secondary router-btn" data-target="view-reports" style="margin-bottom: 24px; display: inline-flex; align-items: center; gap: 8px;"><span class="material-icons" style="font-size:18px;">arrow_back</span> Back to Reports</button>
+           <section class="panel" style="max-width: 600px;">
+             <h3 style="margin-bottom: 24px;">Static Generated Insight</h3>
+             <div class="score-card"><div class="score-header"><span class="material-icons">speed</span>Historical Disparity Index</div><div class="score-value-container"><div class="score-value">0.98</div><div class="score-risk risk-high">High Bias</div></div></div>
+             <p style="color:var(--text-secondary); line-height: 1.6;"><strong>Gemini Observation Breakdown:</strong><br/>The algorithm flagged substantial bias targeting the demographic traits in this dataset. It strongly recommends dropping the variable or implementing heavy oversampling methods to balance the positive prediction classes prior to deploying to a production pipeline environment.</p>
+           </section>
+        </div>
+
+        <!-- DATASETS VIEW -->
+        <div class="view hidden" id="view-datasets">
+          <header class="page-header"><div class="breadcrumbs">Dashboard / <span>Datasets</span></div><h1>Data Lake Repository</h1></header>
+          <div class="dataset-grid">
+            <a href="highly-skewed-dataset.csv" download class="panel dataset-card" style="text-decoration:none;color:inherit;"><span class="material-icons dataset-icon">table_chart</span><h3>highly-skewed-dataset.csv</h3><p>Uploaded Today</p><div class="dataset-meta"><span class="badge">CSV</span></div></a>
+            <a href="sample-dataset.csv" download class="panel dataset-card" style="text-decoration:none;color:inherit;"><span class="material-icons dataset-icon" style="color:var(--success);">table_chart</span><h3>sample-dataset.csv</h3><p>Uploaded Today</p><div class="dataset-meta"><span class="badge">CSV</span></div></a>
+            <a href="#" class="panel dataset-card add-new-card router-btn" data-target="view-integrations"><span class="material-icons">add</span><h3>Connect Data Source</h3></a>
+          </div>
+        </div>
+
+        <!-- SETTINGS VIEW -->
+        <div class="view hidden" id="view-settings">
+          <header class="page-header"><div class="breadcrumbs">Dashboard / <span>Settings</span></div><h1>Preferences</h1></header>
+          <section class="panel settings-panel" style="max-width: 700px;">
+            <div class="settings-group">
+              <h3>Display Preferences</h3>
+              <div class="setting-row"><div class="setting-info"><h4>Dark Mode Engine</h4><p>Forces the UI into a low-light contrast mode.</p></div>
+                <label class="toggle-switch"><input type="checkbox" id="theme-toggle" checked><span class="slider"></span></label>
+              </div>
+            </div>
+            <div class="settings-group">
+              <h3>Inference Capabilities</h3>
+              <div class="setting-row"><div class="setting-info"><h4>Generative Explanations</h4><p>Ping Gemini APIs on run.</p></div>
+                <label class="toggle-switch"><input type="checkbox" id="feature-toggle" checked><span class="slider"></span></label>
+              </div>
+            </div>
+            <button class="btn-primary" id="save-settings-btn" style="width: auto; padding: 10px 24px;">Save Settings</button>
+          </section>
+        </div>
+        
+        <!-- ACCOUNT INFO VIEW -->
+        <div class="view hidden" id="view-account">
+           <header class="page-header"><div class="breadcrumbs">Dashboard / <span>Account Setup</span></div><h1>Organization Profile</h1></header>
+           <button class="btn-secondary router-btn" data-target="view-analysis" style="margin-bottom: 24px; display: inline-flex; align-items: center; gap: 8px;"><span class="material-icons" style="font-size:18px;">arrow_back</span> Back to Home</button>
+           <section class="panel" style="max-width: 600px;">
+             <h3 style="margin-bottom:24px;">Security Settings</h3>
+             <div class="form-group"><label>Email Address</label><input type="text" value="admin@nexus-ai.run" disabled style="opacity:0.6;"></div>
+             <div class="form-group"><label>API Endpoint Key</label><input type="text" value="************************ikwMw" disabled style="opacity:0.6;"></div>
+             <button class="btn-primary" onclick="showToast('Password reset link sent to email.')">Request Password Reset</button>
+           </section>
+        </div>
+
+        <!-- BILLING VIEW -->
+        <div class="view hidden" id="view-billing">
+           <header class="page-header"><div class="breadcrumbs">Dashboard / <span>Billing & Plans</span></div><h1>Subscription Management</h1></header>
+           <div class="content-grid">
+             <section class="panel" style="border: 2px solid var(--primary);">
+               <h3 style="color:var(--primary); margin-bottom: 8px;">Enterprise Tier</h3>
+               <h1 style="font-size: 2.5rem; margin-bottom: 16px;">$299<span style="font-size:1rem; color:var(--text-tertiary); font-weight:normal;">/mo</span></h1>
+               <ul style="list-style:none; padding:0; margin-bottom: 24px; color:var(--text-secondary); line-height:2;">
+                 <li><span class="material-icons" style="font-size:16px; color:var(--success); vertical-align:middle;">check</span> Unlimited Datasets</li>
+                 <li><span class="material-icons" style="font-size:16px; color:var(--success); vertical-align:middle;">check</span> Gemini AI Insights</li>
+                 <li><span class="material-icons" style="font-size:16px; color:var(--success); vertical-align:middle;">check</span> Snowflake Integrations</li>
+               </ul>
+               <button class="btn-secondary" style="width:100%;">Manage Plan</button>
+             </section>
+             <section class="panel">
+               <h3 style="margin-bottom: 16px;">Payment Method</h3>
+               <div style="background:rgba(128,128,128,0.1); padding:16px; border-radius:var(--radius-md); display:flex; gap:16px; align-items:center; margin-bottom:24px;">
+                 <span class="material-icons" style="font-size:32px;">credit_card</span>
+                 <div><strong>Visa ending in 4242</strong><p style="font-size:0.8rem; color:var(--text-secondary);">Expires 12/2028</p></div>
+               </div>
+               <h3 style="margin-bottom: 16px;">Billing History</h3>
+               <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--panel-border); padding-bottom:8px; margin-bottom:8px;"><span>Apr 01, 2026</span><strong>$299.00</strong></div>
+               <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--panel-border); padding-bottom:8px; margin-bottom:8px;"><span>Mar 01, 2026</span><strong>$299.00</strong></div>
+             </section>
+           </div>
+        </div>
+
+        <!-- INTEGRATIONS VIEW -->
+        <div class="view hidden" id="view-integrations">
+          <header class="page-header"><div class="breadcrumbs">Dashboard / <span>Integrations</span></div><h1>Marketplace</h1></header>
+          <div class="dataset-grid">
+            <div class="panel dataset-card" style="text-align:center;">
+              <span class="material-icons dataset-icon" style="color:var(--primary);">cloud</span>
+              <h3>Amazon S3 Engine</h3><p>Sync buckets directly.</p>
+              <button class="btn-primary hook-connect" style="margin-top:16px;">Connect</button>
+            </div>
+            <div class="panel dataset-card" style="text-align:center;">
+              <span class="material-icons dataset-icon" style="color:#0ea5e9;">ac_unit</span>
+              <h3>Snowflake</h3><p>Big data connection.</p>
+              <button class="btn-primary hook-connect" style="margin-top:16px;">Connect</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="view hidden" id="view-support">
+          <section class="panel" style="text-align: center; padding: 100px 20px;">
+            <span class="material-icons" style="font-size: 64px; margin-bottom: 24px;">contact_support</span>
+            <h2>Help & Documentation</h2>
+            <button class="btn-primary" style="width: auto; margin: 0 auto;">Open Knowledge Base</button>
+          </section>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
